@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const InMemoryTaskRepository_1 = require("./infrastructure/repositories/InMemoryTaskRepository");
+const CreateTaskUseCase_1 = require("./application/usecases/CreateTaskUseCase");
+const StartTaskUseCase_1 = require("./application/usecases/StartTaskUseCase");
+const CompleteTaskUseCase_1 = require("./application/usecases/CompleteTaskUseCase");
+const repo = new InMemoryTaskRepository_1.InMemoryTaskRepository();
+const createTask = new CreateTaskUseCase_1.CreateTaskUseCase(repo);
+const startTask = new StartTaskUseCase_1.StartTaskUseCase(repo);
+const completeTask = new CompleteTaskUseCase_1.CompleteTaskUseCase(repo);
+const task = createTask.execute('Belajar DDD + Clean Architecture');
+console.log('Created:', task);
+startTask.execute(task.id);
+completeTask.execute(task.id);
+console.log('Final:', repo.findById(task.id));
