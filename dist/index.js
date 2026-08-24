@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const InMemoryTaskRepository_1 = require("./infrastructure/repositories/InMemoryTaskRepository");
+const TaskService_1 = require("./application/TaskService");
+const repo = new InMemoryTaskRepository_1.InMemoryTaskRepository();
+const service = new TaskService_1.TaskService(repo);
+const task = service.createTask('Belajar DDD');
+console.log('Created:', task);
+service.startTask(task.id);
+service.completeTask(task.id);
+console.log('Final:', repo.findById(task.id));
